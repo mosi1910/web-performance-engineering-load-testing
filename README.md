@@ -1,142 +1,17 @@
-# ⚙️ Web Application Performance Engineering & Load Testing
+# Web application performance and load testing
 
-## 📌 Overview
+A performance study of a PHP social networking application using Locust and Apache JMeter for load generation and Xdebug and KCacheGrind for function-level profiling.
 
-This project presents a structured performance evaluation of a social network web application, focusing on load analysis, stress behavior, long-duration stability, and function-level profiling.
+[Read the experimental report](report.pdf). This repository contains the report and methodology summary. The load scripts and original execution environment were developed locally and are unavailable here.
 
-The primary objectives were:
+## Experimental design
 
-- Evaluate system behavior under concurrent user load
-- Identify performance bottlenecks using profiling tools
-- Perform Load, Stress, and Soak testing
-- Analyze execution cost at function level
-- Compare results between different load testing tools
+- **Load testing.** Targeted 1,000 concurrent users at a ramp-up rate of 10 users per second. Compared response times, throughput, failure rates, and latency distributions.
+- **Stress testing.** Increased load in stages to observe degradation and service disruption. One threshold used in the analysis was a dashboard response time above 60 seconds.
+- **Soak testing.** Sustained a steady load to look for changes in resource use and performance over time.
 
----
+Five weighted scenarios covered dashboard access, browsing posts and comments, interactions such as likes and comments, and mixed GET and POST requests.
 
-## 🛠 Tools & Technologies
+## Findings
 
-### Profiling & Analysis
-- **Xdebug** – PHP profiling extension for execution tracing  
-- **KCacheGrind** – Visualization tool for call graphs and performance metrics  
-
-### Load Testing
-- **Locust** – Python-based distributed load testing framework  
-- **Apache JMeter** – Java-based performance testing tool  
-
----
-
-## 🧪 Testing Methodology
-
-### 1️⃣ Load Testing
-
-- Target: 1000 concurrent users  
-- Spawn rate: 10 users/second  
-- Sustained load for several minutes  
-- Metrics evaluated:
-  - Average response time
-  - Throughput
-  - Failure rate
-  - Request latency distribution
-
----
-
-### 2️⃣ Stress Testing
-
-Incremental user increase to determine:
-
-- Maximum sustainable capacity
-- Performance degradation threshold
-- Service disruption point
-
-Defined threshold example:
-> Dashboard response time exceeding 60 seconds.
-
-Analysis focused on identifying the precise breaking point and failure patterns.
-
----
-
-### 3️⃣ Soak Testing
-
-Long-duration execution under steady load to evaluate:
-
-- Stability over time
-- Memory leaks
-- Resource exhaustion
-- Gradual performance degradation
-
----
-
-## 🎯 Scenario Design
-
-A high-load dashboard page was selected due to:
-
-- Multiple database queries
-- Mixed GET and POST requests
-- Dynamic content rendering
-- Heavy user interaction
-
-Five user-behavior scenarios were implemented, including:
-
-- Login → dashboard access
-- Viewing posts and loading comments
-- Like/comment interactions
-- Mixed GET/POST sequences
-- Multi-request workflows
-
-Weighted task execution was applied to simulate realistic traffic distribution.
-
----
-
-## 🔎 Profiling Analysis
-
-Using Xdebug output imported into KCacheGrind:
-
-- Top three highest self-time functions were identified
-- Callee map analysis performed
-- Call graph traversal analyzed
-- Bottleneck root causes investigated
-
-Observed performance issues included:
-
-- Expensive database operations
-- Repeated function invocation chains
-- Inefficient query handling
-- High include-time overhead
-
-Optimization strategies were proposed accordingly.
-
----
-
-## 🔄 Tool Comparison: Locust vs Apache JMeter
-
-Identical load conditions were replicated across both tools.
-
-### Similarities
-- Comparable response time trends
-- Similar throughput patterns
-- Matching failure thresholds
-
-### Differences
-- Threading and execution model
-- Resource consumption characteristics
-- Reporting capabilities
-- Configuration complexity
-
-A structured comparative analysis is provided in the full report.
-
----
-
-## 📊 Key Outcomes
-
-- Identified system bottlenecks under high concurrency
-- Determined service threshold limits
-- Conducted empirical comparison of load testing tools
-- Applied profiling-driven performance analysis workflow
-
----
-
-## ⚠️ Note
-
-This repository contains the complete analytical and experimental documentation of the project phase.
-Testing scripts and execution environments were originally developed locally.
+The profiling analysis investigated high self-time functions and their callers. It identified expensive database calls, repeated execution paths, and include overhead. Under the conditions studied, Locust and JMeter showed similar response-time and throughput trends. The report discusses the observed failure patterns, tool differences, and proposed optimizations.
