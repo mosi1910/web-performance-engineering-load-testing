@@ -15,3 +15,12 @@ Five weighted scenarios covered dashboard access, browsing posts and comments, i
 ## Findings
 
 The profiling analysis investigated high self-time functions and their callers. It identified expensive database calls, repeated execution paths, and include overhead. Under the conditions studied, Locust and JMeter showed similar response-time and throughput trends. The report discusses the observed failure patterns, tool differences, and proposed optimizations.
+
+### Example bottleneck
+
+In the Xdebug profile for the HumHub login route, `file_put_contents`
+accounted for **71.45% of recorded self time across 24 calls**.
+`PDOStatement::execute` accounted for 10.46% across 28 calls. File writes
+were the first optimization candidate in that capture. These percentages
+refer to the profiled request. See the flat profile on page 31 of the
+[report](report.pdf#page=31).
